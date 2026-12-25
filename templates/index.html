@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nhat's Cyber & Arcade Hub (35 Tools)</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Consolas', 'Segoe UI', monospace; }
+    body { margin: 0; background: #0d1117; color: #c9d1d9; }
+    header { background: #161b22; border-bottom: 1px solid #30363d; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 19px; color: #58a6ff; }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn { background: #21262d; border: 1px solid #30363d; color: #c9d1d9; padding: 7px 14px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .tab-btn.active { background: #238636; border-color: #2ea043; color: #fff; }
+    main { max-width: 1240px; margin: 20px auto; padding: 0 16px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    #search-bar { width: 100%; padding: 11px 14px; margin-bottom: 16px; border-radius: 6px; border: 1px solid #30363d; background: #161b22; color: #fff; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 14px; display: flex; flex-direction: column; }
+    .card h3 { margin: 0 0 4px 0; font-size: 14px; color: #3fb950; }
+    .cat { font-size: 10px; color: #8b949e; text-transform: uppercase; margin-bottom: 6px; }
+    input, button.action { width: 100%; padding: 8px; margin-top: 6px; border-radius: 4px; border: 1px solid #30363d; background: #0d1117; color: #fff; font-size: 12px; }
+    button.action { background: #1f6feb; border: none; font-weight: bold; cursor: pointer; }
+    button.action:hover { background: #388bfd; }
+    pre { background: #0d1117; border: 1px solid #21262d; padding: 8px; border-radius: 4px; font-size: 11px; white-space: pre-wrap; word-break: break-all; min-height: 48px; max-height: 150px; overflow-y: auto; margin: 8px 0 0 0; }
+    .arcade-wrap { display: flex; flex-wrap: wrap; gap: 20px; }
+    canvas { background: #010409; border: 2px solid #30363d; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    td, th { border-bottom: 1px solid #21262d; padding: 6px; text-align: left; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>[ Nhat's Cyber &amp; Arcade Hub ]</h1>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('cyber', this)">Cyber Toolkit (35)</button>
+      <button class="tab-btn" onclick="switchTab('arcade', this)">Arcade Hub</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="cyber" class="section active">
+      <input type="text" id="search-bar" placeholder="Search 35 tools (e.g. DNS, SSL, JWT, Base64, Subnet, Hash, Regex)..." oninput="filterTools()" />
+      <div id="tool-grid" class="grid"></div>
+    </div>
+
+    <div id="arcade" class="section">
+      <div class="arcade-wrap">
+        <div class="card">
+          <h3>Neon Snake (WASD / Arrows)</h3>
+          <canvas id="game" width="360" height="360"></canvas>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <input type="text" id="player-name" value="nhat" style="margin:0;" />
+            <button class="action" style="margin:0;" onclick="startSnake()">Start / Restart</button>
+          </div>
+          <p style="margin-bottom:0; font-size:13px;">Score: <strong id="cur-score">0</strong></p>
+        </div>
+        <div class="card" style="flex:1; min-width:240px;">
+          <h3>Python High Scores</h3>
+          <table>
+            <thead><tr><th>#</th><th>Player</th><th>Score</th></tr></thead>
+            <tbody id="score-board">
+              {% for s in scores %}<tr><td>{{ loop.index }}</td><td>{{ s.name }}</td><td>{{ s.score }}</td></tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/hub.js"></script>
+</body>
+</html>
